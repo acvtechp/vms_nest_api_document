@@ -117,6 +117,7 @@ export interface MasterDriver extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   user_id?: string;
   User?: User;
@@ -217,6 +218,7 @@ export interface MasterDriverFile extends BaseCommonFile {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   user_id?: string;
   User?: User;
@@ -290,6 +292,7 @@ export interface DriverLoginPush extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   driver_id: string;
   MasterDriver?: MasterDriver;

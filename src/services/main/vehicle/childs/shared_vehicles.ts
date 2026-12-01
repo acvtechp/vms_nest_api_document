@@ -47,6 +47,7 @@ export interface MasterVehicleShare extends Record<string, unknown> {
     from_organisation_name?: string;
     from_organisation_code?: string;
     from_organisation_logo_url?: string;
+    from_organisation_status?: string;
 
     // Relations - To Organisation
     to_organisation_id: string;
@@ -54,6 +55,7 @@ export interface MasterVehicleShare extends Record<string, unknown> {
     to_organisation_name?: string;
     to_organisation_code?: string;
     to_organisation_logo_url?: string;
+    to_organisation_status?: string;
 
     // Relations - Vehicle
     vehicle_id: string;

@@ -54,6 +54,7 @@ export interface MasterFleetInsuranceClaimStatus
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   // Relations - Child
   FleetIncident?: FleetIncident[]

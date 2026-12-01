@@ -63,6 +63,7 @@ export interface OrganisationReportPreference extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   // Relations - Child
   OrganisationReportPreferenceVehicleLink: OrganisationReportPreferenceVehicleLink[];
@@ -128,6 +129,7 @@ export interface OrganisationReportAutomationMail extends Record<string, unknown
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   report_preference_id: string;
   OrganisationReportPreference?: OrganisationReportPreference;

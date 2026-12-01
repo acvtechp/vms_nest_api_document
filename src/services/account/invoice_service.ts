@@ -75,6 +75,7 @@ export interface Invoice extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   currency_id: string;
   MasterMainCurrency?: MasterMainCurrency;
@@ -102,6 +103,7 @@ export interface InvoiceFile extends BaseCommonFile {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   invoice_id: string;
   Invoice?: Invoice;

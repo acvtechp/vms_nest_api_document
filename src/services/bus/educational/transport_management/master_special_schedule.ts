@@ -81,6 +81,7 @@ export interface MasterSpecialSchedule extends Record<string, unknown> {
     organisation_name?: string;
     organisation_code?: string;
     organisation_logo_url?: string;
+    organisation_status?: string;
 
     institution_branch_id: string;
     InstitutionBranch?: InstitutionBranch;
@@ -132,6 +133,7 @@ export interface MasterSpecialScheduleStudent extends Record<string, unknown> {
     organisation_name?: string;
     organisation_code?: string;
     organisation_logo_url?: string;
+    organisation_status?: string;
 
     institution_branch_id: string;
     InstitutionBranch?: InstitutionBranch;

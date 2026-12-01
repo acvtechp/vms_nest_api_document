@@ -38,6 +38,7 @@ export interface FleetFuelRemovalLive extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   vehicle_id: string;
   MasterVehicle?: MasterVehicle;

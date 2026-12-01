@@ -148,6 +148,7 @@ export interface FleetService extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   user_id?: string;
   User?: User;
@@ -264,6 +265,7 @@ export interface FleetServiceFile extends BaseCommonFile {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   user_id?: string;
   User?: User;
@@ -298,6 +300,7 @@ export interface FleetServiceReminder extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   vehicle_id: string;
   MasterVehicle?: MasterVehicle;

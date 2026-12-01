@@ -282,6 +282,7 @@ export interface MasterVehicle extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
   vehicles_count?: number;
 
   user_id?: string;
@@ -518,6 +519,7 @@ export interface MasterVehicleFile extends BaseCommonFile {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   user_id?: string;
   User?: User;
@@ -819,6 +821,7 @@ export interface VehicleDetailGPS extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   time_zone_id?: string;
   MasterMainTimeZone?: MasterMainTimeZone;
@@ -1091,6 +1094,7 @@ export interface VehicleOdometerHistory extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   vehicle_id: string;
   MasterVehicle?: MasterVehicle;

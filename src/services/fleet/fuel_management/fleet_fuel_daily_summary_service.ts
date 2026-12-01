@@ -76,6 +76,7 @@ export interface FleetFuelDailySummary extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   user_id?: string;
   User?: User;

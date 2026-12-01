@@ -167,6 +167,7 @@ export interface Student extends Record<string, unknown> {
     organisation_name?: string;
     organisation_code?: string;
     organisation_logo_url?: string;
+    organisation_status?: string;
 
     institution_branch_id: string;
     InstitutionBranch?: InstitutionBranch;
@@ -259,6 +260,7 @@ export interface StudentAddress extends Record<string, unknown> {
     organisation_name?: string;
     organisation_code?: string;
     organisation_logo_url?: string;
+    organisation_status?: string;
 
     institution_branch_id: string;
     InstitutionBranch?: InstitutionBranch;
@@ -305,6 +307,7 @@ export interface StudentGuardian extends Record<string, unknown> {
     organisation_name?: string;
     organisation_code?: string;
     organisation_logo_url?: string;
+    organisation_status?: string;
 
     institution_branch_id: string;
     InstitutionBranch?: InstitutionBranch;
@@ -338,6 +341,7 @@ export interface StudentGuardianLink extends Record<string, unknown> {
     organisation_name?: string;
     organisation_code?: string;
     organisation_logo_url?: string;
+    organisation_status?: string;
 
     institution_branch_id: string;
     InstitutionBranch?: InstitutionBranch;
@@ -384,6 +388,7 @@ export interface StudentLeaveRequest extends Record<string, unknown> {
     organisation_name?: string;
     organisation_code?: string;
     organisation_logo_url?: string;
+    organisation_status?: string;
 
     institution_branch_id: string;
     InstitutionBranch?: InstitutionBranch;
@@ -428,6 +433,7 @@ export interface StudentStopChangeRequest extends Record<string, unknown> {
     organisation_name?: string;
     organisation_code?: string;
     organisation_logo_url?: string;
+    organisation_status?: string;
 
     institution_branch_id: string;
     InstitutionBranch?: InstitutionBranch;
@@ -467,6 +473,7 @@ export interface StudentTransportPlanTypeChangeHistory extends Record<string, un
     organisation_name?: string;
     organisation_code?: string;
     organisation_logo_url?: string;
+    organisation_status?: string;
 
     institution_branch_id: string;
     InstitutionBranch?: InstitutionBranch;
@@ -510,6 +517,7 @@ export interface StudentLoginPush extends Record<string, unknown> {
     organisation_name?: string;
     organisation_code?: string;
     organisation_logo_url?: string;
+    organisation_status?: string;
 
     student_id: string;
     Student?: Student;
@@ -548,6 +556,7 @@ export interface StudentGuardianLoginPush extends Record<string, unknown> {
     organisation_name?: string;
     organisation_code?: string;
     organisation_logo_url?: string;
+    organisation_status?: string;
 
     guardian_id: string;
     StudentGuardian?: StudentGuardian;

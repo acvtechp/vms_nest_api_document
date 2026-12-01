@@ -57,6 +57,7 @@ export interface GPSLiveTrackShareLink extends Record<string, unknown> {
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   vehicle_id: string;
   MasterVehicle?: MasterVehicle;
@@ -95,6 +96,7 @@ export interface GPSLiveTrackShareLinkNotification extends Record<string, unknow
   organisation_name?: string;
   organisation_code?: string;
   organisation_logo_url?: string;
+  organisation_status?: string;
 
   gps_live_track_share_link_id: string;
   GPSLiveTrackShareLink?: GPSLiveTrackShareLink;

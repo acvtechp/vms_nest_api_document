@@ -678,6 +678,8 @@ export interface UserOrganisationSimple extends Record<string, unknown> {
 
   is_bus_management_educational: string;
   educational_type: string;
+
+  status: string;
 }
 
 export interface UserOrganisationSimpleVehicles {
@@ -699,6 +701,8 @@ export interface UserOrganisationSimpleVehicles {
 
   is_bus_management_educational: string;
   educational_type: string;
+
+  status: string;
 
   vehicles: {
     v_id: string;
