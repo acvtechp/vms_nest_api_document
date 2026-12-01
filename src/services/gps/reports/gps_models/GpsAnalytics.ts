@@ -112,13 +112,29 @@ export interface HourlyAnalysis extends Record<string, unknown> {
 }
 
 export interface NightDriving extends Record<string, unknown> {
+  Night_Driving_8PM_2AM: NightDrivingData;
+  Night_Driving_8PM_3AM: NightDrivingData;
   Night_Driving_8PM_4AM: NightDrivingData;
   Night_Driving_8PM_5AM: NightDrivingData;
   Night_Driving_8PM_6AM: NightDrivingData;
+
+  Night_Driving_9PM_2AM: NightDrivingData;
+  Night_Driving_9PM_3AM: NightDrivingData;
+  Night_Driving_9PM_4AM: NightDrivingData;
+  Night_Driving_9PM_5AM: NightDrivingData;
+  Night_Driving_9PM_6AM: NightDrivingData;
+
   Night_Driving_10PM_2AM: NightDrivingData;
+  Night_Driving_10PM_3AM: NightDrivingData;
   Night_Driving_10PM_4AM: NightDrivingData;
   Night_Driving_10PM_5AM: NightDrivingData;
   Night_Driving_10PM_6AM: NightDrivingData;
+
+  Night_Driving_11PM_2AM: NightDrivingData;
+  Night_Driving_11PM_3AM: NightDrivingData;
+  Night_Driving_11PM_4AM: NightDrivingData;
+  Night_Driving_11PM_5AM: NightDrivingData;
+  Night_Driving_11PM_6AM: NightDrivingData;
 }
 
 export interface NightDrivingData extends Record<string, unknown> {

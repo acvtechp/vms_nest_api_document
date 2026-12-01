@@ -811,21 +811,25 @@ export enum NightDriving {
   Night_Driving_8PM_3AM = 'Night_Driving_8PM_3AM',
   Night_Driving_8PM_4AM = 'Night_Driving_8PM_4AM',
   Night_Driving_8PM_5AM = 'Night_Driving_8PM_5AM',
+  Night_Driving_8PM_6AM = 'Night_Driving_8PM_6AM',
 
   Night_Driving_9PM_2AM = 'Night_Driving_9PM_2AM',
   Night_Driving_9PM_3AM = 'Night_Driving_9PM_3AM',
   Night_Driving_9PM_4AM = 'Night_Driving_9PM_4AM',
   Night_Driving_9PM_5AM = 'Night_Driving_9PM_5AM',
+  Night_Driving_9PM_6AM = 'Night_Driving_9PM_6AM',
 
   Night_Driving_10PM_2AM = 'Night_Driving_10PM_2AM',
   Night_Driving_10PM_3AM = 'Night_Driving_10PM_3AM',
   Night_Driving_10PM_4AM = 'Night_Driving_10PM_4AM',
   Night_Driving_10PM_5AM = 'Night_Driving_10PM_5AM',
+  Night_Driving_10PM_6AM = 'Night_Driving_10PM_6AM',
 
   Night_Driving_11PM_2AM = 'Night_Driving_11PM_2AM',
   Night_Driving_11PM_3AM = 'Night_Driving_11PM_3AM',
   Night_Driving_11PM_4AM = 'Night_Driving_11PM_4AM',
   Night_Driving_11PM_5AM = 'Night_Driving_11PM_5AM',
+  Night_Driving_11PM_6AM = 'Night_Driving_11PM_6AM',
 }
 
 export enum GPSType {
