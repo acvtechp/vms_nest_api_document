@@ -76,6 +76,7 @@ const ENDPOINTS = {
   update_profile: (id: string): string => `${URL}/update_profile/${id}`,
 
   // Cache APIs
+  find_one_user_cache: (user_id: string): string => `${URL}/find_one_user_cache/${user_id}`,
   cache: (organisation_id: string): string => `${URL}/cache/${organisation_id}`,
   cache_simple: (organisation_id: string): string => `${URL}/cache_simple/${organisation_id}`,
 
@@ -799,6 +800,10 @@ export const updateUserProfile = async (id: string, data: UserProfileDTO): Promi
 };
 
 // Cache APIs
+export const find_one_user_cache = async (user_id: string): Promise<FBR<User[]>> => {
+  return apiGet<FBR<User[]>>(ENDPOINTS.find_one_user_cache(user_id));
+};
+
 export const getUserCache = async (organisation_id: string): Promise<FBR<User[]>> => {
   return apiGet<FBR<User[]>>(ENDPOINTS.cache(organisation_id));
 };
