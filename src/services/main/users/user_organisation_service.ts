@@ -754,9 +754,9 @@ export const UserOrganisationSchema = z.object({
   country_id: single_select_mandatory('MasterMainCountry'), // Single-Selection -> MasterMainCountry
   state_id: single_select_optional('MasterMainState'), // Single-Selection -> MasterMainState
   currency_id: single_select_optional('MasterMainCurrency'), // Single-Selection -> MasterMainCurrency
-  language_id: single_select_optional('MasterMainLanguage'), // Single-Selection -> MasterMainLanguage
+  language_id: single_select_mandatory('MasterMainLanguage'), // Single-Selection -> MasterMainLanguage
   time_zone_id: single_select_mandatory('MasterMainTimeZone'), // Single-Selection -> MasterMainTimeZone
-  date_format_id: single_select_optional('MasterMainDateFormat'), // Single-Selection -> MasterMainDateFormat
+  date_format_id: single_select_mandatory('MasterMainDateFormat'), // Single-Selection -> MasterMainDateFormat
   distance_unit_id: single_select_optional('MasterMainUnitDistance'), // Single-Selection -> MasterMainUnitDistance
   mileage_unit_id: single_select_optional('MasterMainUnitMileage'), // Single-Selection -> MasterMainUnitMileage
   volume_unit_id: single_select_optional('MasterMainUnitVolume'), // Single-Selection -> MasterMainUnitVolume
