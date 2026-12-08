@@ -496,7 +496,7 @@ export interface MasterVehicleDropdown extends Record<string, unknown> {
   latitude: number;
   longitude: number;
 
-  organisation_branch_id: string
+  institution_branch_id: string
 }
 
 export interface MasterVehicleMultiOrgDropdown extends Record<string, unknown> {
