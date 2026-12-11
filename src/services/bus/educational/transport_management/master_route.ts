@@ -29,7 +29,7 @@ import { BusStop } from './bus_stop';
 import { MasterDailySchedule, MasterDailyScheduleStudent } from './master_daily_schedule';
 import { MasterSpecialSchedule, MasterSpecialScheduleStudent } from './master_special_schedule';
 
-const URL = 'fleet/bus_management/master_route';
+const URL = 'bus/educational/transport_management/master_route';
 
 const ENDPOINTS = {
     // MasterRoute APIs

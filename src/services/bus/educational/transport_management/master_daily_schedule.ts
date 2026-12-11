@@ -30,7 +30,7 @@ import { MasterVehicle } from 'src/services/main/vehicle/master_vehicle_service'
 import { Student } from '../institution_management/student_service';
 import { MasterRoute, MasterRouteStop } from './master_route';
 
-const URL = 'fleet/bus_management/master_daily_schedule';
+const URL = 'bus/educational/transport_management/master_daily_schedule';
 
 const ENDPOINTS = {
     find_daily_schedule: `${URL}/search`,

@@ -28,7 +28,7 @@ import { UserOrganisation } from '../../../main/users/user_organisation_service'
 import { InstitutionBranch } from '../institution_management/institution_branch_service';
 import { MasterRouteStop } from './master_route';
 
-const URL = 'fleet/bus_management/bus_stop';
+const URL = 'bus/educational/transport_management/bus_stop';
 
 const ENDPOINTS = {
   // BusStop APIs

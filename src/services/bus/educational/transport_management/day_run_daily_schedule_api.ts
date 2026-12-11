@@ -40,7 +40,7 @@ import { MasterRoute } from './master_route';
 import { BusStop } from './bus_stop';
 import { MasterDailySchedule } from './master_daily_schedule';
 
-const URL = 'fleet/bus_management/day_run_daily_schedule';
+const URL = 'bus/educational/transport_management/day_run_daily_schedule';
 
 const ENDPOINTS = {
     get_student_attendance_presigned_url: (file_name: string): string => `${URL}/get_student_attendance_presigned_url/${encodeURIComponent(file_name)}`,
