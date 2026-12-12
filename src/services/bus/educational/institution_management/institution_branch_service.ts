@@ -22,7 +22,7 @@ import { MasterVehicle } from '../../../../services/main/vehicle/master_vehicle_
 import { MasterDriver } from '../../../../services/main/drivers/master_driver_service';
 import { User, UserLoginPush } from '../../../../services/main/users/user_service';
 import { UserLoginAnalytics } from 'src/services/account/analytics/user_login_analytics_service';
-import { OrganisationCalendar } from './calendar_service';
+import { OrganisationHoliday } from './holiday_service';
 import { OrganisationNoticeBoard } from './notice_board_service';
 import { Student, StudentAddress, StudentGuardian, StudentGuardianLink, StudentGuardianLoginPush, StudentLeaveRequest, StudentLoginPush, StudentStopChangeRequest, StudentTransportPlanTypeChangeHistory } from './student_service';
 import { StudentGuardianLoginAnalytics } from 'src/services/account/analytics/parent_login_analytics_service';
@@ -83,7 +83,7 @@ export interface InstitutionBranch extends Record<string, unknown> {
   // MasterDriverLoginAnalytics?: MasterDriverLoginAnalytics[];
 
   // Child - Institution Management
-  OrganisationCalendar?: OrganisationCalendar[];
+  OrganisationHoliday?: OrganisationHoliday[];
   OrganisationNoticeBoard?: OrganisationNoticeBoard[];
 
   Student?: Student[];
@@ -127,7 +127,7 @@ export interface InstitutionBranch extends Record<string, unknown> {
     MasterDriverLoginAnalytics?: number;
 
     // Child - Institution Management
-    OrganisationCalendar?: number;
+    OrganisationHoliday?: number;
     OrganisationNoticeBoard?: number;
 
     Student?: number;

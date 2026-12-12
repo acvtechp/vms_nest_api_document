@@ -23,24 +23,24 @@ import { HolidayType, Status } from '../../../../core/Enums';
 import { UserOrganisation } from '../../../main/users/user_organisation_service';
 import { InstitutionBranch } from './institution_branch_service';
 
-const URL = 'bus/educational/institution_management/calendar';
+const URL = 'bus/educational/institution_management/holiday';
 
 const ENDPOINTS = {
-  // OrganisationCalendar APIs
+  // OrganisationHoliday APIs
   find: `${URL}/search`,
   create: URL,
   update: (id: string): string => `${URL}/${id}`,
   remove: (id: string): string => `${URL}/${id}`,
 };
 
-// OrganisationCalendar Interface
-export interface OrganisationCalendar extends Record<string, unknown> {
+// OrganisationHoliday Interface
+export interface OrganisationHoliday extends Record<string, unknown> {
   // Primary Fields
-  calendar_id: string;
+  holiday_id: string;
 
   // Basic Info
-  calendar_date: string;
-  calendar_date_f: string;
+  holiday_date: string;
+  holiday_date_f: string;
   holiday_type: HolidayType;
   title: string;
   notes?: string;
@@ -67,12 +67,12 @@ export interface OrganisationCalendar extends Record<string, unknown> {
   _count?: {};
 }
 
-// OrganisationCalendar Create/Update Schema
-export const OrganisationCalendarSchema = z.object({
+// OrganisationHoliday Create/Update Schema
+export const OrganisationHolidaySchema = z.object({
   organisation_id: single_select_mandatory('UserOrganisation'), // Single-Selection -> UserOrganisation
   institution_branch_id: single_select_mandatory('InstitutionBranch'), // Single-Selection -> InstitutionBranch
 
-  calendar_date: dateMandatory('Calendar Date'),
+  holiday_date: dateMandatory('Holiday Date'),
   holiday_type: enumMandatory('Holiday Type', HolidayType, HolidayType.FullDay),
 
   title: stringMandatory('Title', 3, 100),
@@ -84,13 +84,11 @@ export const OrganisationCalendarSchema = z.object({
   // Other
   time_zone_id: single_select_mandatory('MasterMainTimeZone'),
 });
-export type OrganisationCalendarDTO = z.infer<
-  typeof OrganisationCalendarSchema
->;
+export type OrganisationHolidayDTO = z.infer<typeof OrganisationHolidaySchema>;
 
-// OrganisationCalendar Query Schema
-export const OrganisationCalendarQuerySchema = BaseQuerySchema.extend({
-  calendar_ids: multi_select_optional('OrganisationCalendar'), // Multi-selection -> OrganisationCalendar
+// OrganisationHoliday Query Schema
+export const OrganisationHolidayQuerySchema = BaseQuerySchema.extend({
+  holiday_ids: multi_select_optional('OrganisationHoliday'), // Multi-selection -> OrganisationHoliday
 
   organisation_ids: multi_select_optional('UserOrganisation'), // Multi-selection -> UserOrganisation
   institution_branch_ids: multi_select_optional('InstitutionBranch'), // Multi-selection -> InstitutionBranch
@@ -103,16 +101,16 @@ export const OrganisationCalendarQuerySchema = BaseQuerySchema.extend({
   from_date: dateMandatory('From Date'),
   to_date: dateMandatory('To Date'),
 });
-export type OrganisationCalendarQueryDTO = z.infer<
-  typeof OrganisationCalendarQuerySchema
+export type OrganisationHolidayQueryDTO = z.infer<
+  typeof OrganisationHolidayQuerySchema
 >;
 
-// Convert OrganisationCalendar Data to API Payload
-export const toOrganisationCalendarPayload = (row: OrganisationCalendar): OrganisationCalendarDTO => ({
+// Convert OrganisationHoliday Data to API Payload
+export const toOrganisationHolidayPayload = (row: OrganisationHoliday): OrganisationHolidayDTO => ({
   organisation_id: row.organisation_id || '',
   institution_branch_id: row.institution_branch_id || '',
 
-  calendar_date: row.calendar_date || '',
+  holiday_date: row.holiday_date || '',
   holiday_type: row.holiday_type || HolidayType.FullDay,
 
   title: row.title || '',
@@ -121,12 +119,12 @@ export const toOrganisationCalendarPayload = (row: OrganisationCalendar): Organi
   time_zone_id: '', // Needs to be provided manually
 });
 
-// Create New OrganisationCalendar Payload
-export const newOrganisationCalendarPayload = (): OrganisationCalendarDTO => ({
+// Create New OrganisationHoliday Payload
+export const newOrganisationHolidayPayload = (): OrganisationHolidayDTO => ({
   organisation_id: '',
   institution_branch_id: '',
 
-  calendar_date: '',
+  holiday_date: '',
   holiday_type: HolidayType.FullDay,
 
   title: '',
@@ -136,19 +134,19 @@ export const newOrganisationCalendarPayload = (): OrganisationCalendarDTO => ({
   time_zone_id: '', // Needs to be provided manually
 });
 
-// OrganisationCalendar APIs
-export const findOrganisationCalendar = async (data: OrganisationCalendarQueryDTO): Promise<FBR<OrganisationCalendar[]>> => {
-  return apiPost<FBR<OrganisationCalendar[]>, OrganisationCalendarQueryDTO>(ENDPOINTS.find, data);
+// OrganisationHoliday APIs
+export const findOrganisationHoliday = async (data: OrganisationHolidayQueryDTO): Promise<FBR<OrganisationHoliday[]>> => {
+  return apiPost<FBR<OrganisationHoliday[]>, OrganisationHolidayQueryDTO>(ENDPOINTS.find, data);
 };
 
-export const createOrganisationCalendar = async (data: OrganisationCalendarDTO): Promise<SBR> => {
-  return apiPost<SBR, OrganisationCalendarDTO>(ENDPOINTS.create, data);
+export const createOrganisationHoliday = async (data: OrganisationHolidayDTO): Promise<SBR> => {
+  return apiPost<SBR, OrganisationHolidayDTO>(ENDPOINTS.create, data);
 };
 
-export const updateOrganisationCalendar = async (id: string, data: OrganisationCalendarDTO): Promise<SBR> => {
-  return apiPatch<SBR, OrganisationCalendarDTO>(ENDPOINTS.update(id), data);
+export const updateOrganisationHoliday = async (id: string, data: OrganisationHolidayDTO): Promise<SBR> => {
+  return apiPatch<SBR, OrganisationHolidayDTO>(ENDPOINTS.update(id), data);
 };
 
-export const deleteOrganisationCalendar = async (id: string): Promise<SBR> => {
+export const deleteOrganisationHoliday = async (id: string): Promise<SBR> => {
   return apiDelete<SBR>(ENDPOINTS.remove(id));
 };

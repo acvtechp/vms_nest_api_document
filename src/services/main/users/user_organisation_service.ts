@@ -43,7 +43,7 @@ import { OrganisationFleet } from 'src/services/master/organisation/organisation
 import { OrganisationTag } from '../../../services/master/organisation/organisation_tag_service';
 import { OrganisationGroup } from 'src/services/master/organisation/organisation_group_service';
 
-import { OrganisationCalendar } from 'src/services/bus/educational/institution_management/calendar_service';
+import { OrganisationHoliday } from 'src/services/bus/educational/institution_management/holiday_service';
 
 import { OrganisationNotificationPreference } from 'src/services/account/notification_preferences.service';
 import { OrganisationReportPreference, OrganisationReportAutomationMail } from 'src/services/account/report_preferences.service';
@@ -409,7 +409,7 @@ export interface UserOrganisation extends Record<string, unknown> {
   // Child - Fleet - Bus
   BusStop?: BusStop[];
   // OrganisationBusManagementSettings?: OrganisationBusManagementSettings[];
-  OrganisationCalendar?: OrganisationCalendar[];
+  OrganisationHoliday?: OrganisationHoliday[];
   OrganisationNoticeBoard?: OrganisationNoticeBoard[];
 
   Student?: Student[];
@@ -602,7 +602,7 @@ export interface UserOrganisation extends Record<string, unknown> {
     // Child - Fleet - Bus
     BusStop?: number;
     OrganisationBusManagementSettings?: number;
-    OrganisationCalendar?: number;
+    OrganisationHoliday?: number;
     OrganisationNoticeBoard?: number;
 
     Student?: number;
