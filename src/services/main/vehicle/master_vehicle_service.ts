@@ -191,6 +191,7 @@ export interface MasterVehicle extends Record<string, unknown> {
   // Main Field Details
   vehicle_number: string;
   vehicle_name?: string;
+  service_number?: string;
 
   // Relations - Odometer
   odometer_reading?: number;
@@ -458,6 +459,7 @@ export interface MasterVehicleDropdown extends Record<string, unknown> {
   v_id: string;
   vn: string;
   vnn: string;
+  sn: string;
   vt: string;
 
   dr_id: string;
@@ -504,6 +506,7 @@ export interface MasterVehicleMultiOrgDropdown extends Record<string, unknown> {
   vn: string;
   vnn: string;
   vt: string;
+  sn: string;
   organisation_id: string;
   organisation_name: string;
 }
@@ -1167,6 +1170,7 @@ export const VehicleSchema = z.object({
   // Main Field Details
   vehicle_number: stringMandatory('Vehicle Number', 2, 50),
   vehicle_name: stringOptional('Vehicle Name', 0, 50),
+  service_number: stringOptional('Vehicle Name', 0, 50),
   odometer_reading: numberOptional('Odometer Reading'),
 
   engine_number: stringOptional('Engine Number', 0, 20),
@@ -1651,6 +1655,7 @@ export const toVehiclePayload = (row: MasterVehicle): VehicleDTO => ({
 
   vehicle_number: row.vehicle_number || '',
   vehicle_name: row.vehicle_name || '',
+  service_number: row.service_number || '',
 
   engine_number: row.engine_number || '',
   chassis_number: row.chassis_number || '',
@@ -1727,6 +1732,7 @@ export const newVehiclePayload = (): VehicleDTO => ({
 
   vehicle_number: '',
   vehicle_name: '',
+  service_number: '',
 
   engine_number: '',
   chassis_number: '',
