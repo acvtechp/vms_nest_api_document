@@ -51,6 +51,7 @@ export interface MasterSpecialSchedule extends Record<string, unknown> {
     schedule_name: string;
     schedule_status: Status;
     schedule_type: BusLeg;
+    service_number?: string;
 
     max_seating_count: number;
 
@@ -166,10 +167,11 @@ export const MasterSpecialScheduleSchema = z.object({
     organisation_id: single_select_mandatory('UserOrganisation'), // Single-Selection -> UserOrganisation
     institution_branch_id: single_select_mandatory('InstitutionBranch'), // Single-Selection -> InstitutionBranch
 
-    route_id: single_select_mandatory('MasterRoute'),
-    vehicle_id: single_select_mandatory('MasterVehicle'),
-    driver_id: single_select_optional('Driver'),
-    attendant_id: single_select_optional('Attendant'),
+    route_id: single_select_mandatory('MasterRoute'), // Single-Selection -> MasterRoute
+    vehicle_id: single_select_mandatory('MasterVehicle'), // Single-Selection -> MasterVehicle
+    service_number: stringOptional('Vehicle Name', 0, 50),
+    driver_id: single_select_optional('Driver'), // Single-Selection -> MasterDriver
+    attendant_id: single_select_optional('Attendant'), // Single-Selection -> MasterDriver
 
     schedule_name: stringMandatory('Schedule Name', 3, 100),
     schedule_status: enumMandatory('Schedule Status', Status, Status.Active),
@@ -283,9 +285,10 @@ export type UpdateSpecialScheduleStopDTO = z.infer<
 export const toMasterSpecialSchedulePayload = (row: MasterSpecialSchedule): MasterSpecialScheduleDTO => ({
     organisation_id: row.organisation_id || '',
     institution_branch_id: row.institution_branch_id || '',
-    route_id: row.route_id || '',
 
+    route_id: row.route_id || '',
     vehicle_id: row.vehicle_id || '',
+    service_number: row.service_number || '',
     driver_id: row.driver_id || '',
     attendant_id: row.attendant_id || '',
 
@@ -316,9 +319,10 @@ export const toMasterSpecialSchedulePayload = (row: MasterSpecialSchedule): Mast
 export const newMasterSpecialSchedulePayload = (): MasterSpecialScheduleDTO => ({
     organisation_id: '',
     institution_branch_id: '',
-    route_id: '',
 
+    route_id: '',
     vehicle_id: '',
+    service_number: '',
     driver_id: '',
     attendant_id: '',
 

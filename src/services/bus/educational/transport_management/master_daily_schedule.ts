@@ -52,6 +52,8 @@ export interface MasterDailySchedule extends Record<string, unknown> {
     schedule_status: Status;
     schedule_type: BusLeg;
 
+    service_number?: string;
+
     max_seating_count: number;
 
     start_time?: string;
@@ -168,6 +170,7 @@ export const MasterDailyScheduleSchema = z.object({
 
     route_id: single_select_mandatory('MasterRoute'), // Single-Selection -> MasterRoute
     vehicle_id: single_select_mandatory('MasterVehicle'), // Single-Selection -> MasterVehicle
+    service_number: stringOptional('Vehicle Name', 0, 50),
     driver_id: single_select_optional('Driver'), // Single-Selection -> MasterDriver
     attendant_id: single_select_optional('Attendant'), // Single-Selection -> MasterDriver
 
@@ -282,9 +285,10 @@ export type UpdateDailyScheduleStopDTO = z.infer<
 export const toMasterDailySchedulePayload = (row: MasterDailySchedule): MasterDailyScheduleDTO => ({
     organisation_id: row.organisation_id || '',
     institution_branch_id: row.institution_branch_id || '',
-    route_id: row.route_id || '',
 
+    route_id: row.route_id || '',
     vehicle_id: row.vehicle_id || '',
+    service_number: row.service_number || '',
     driver_id: row.driver_id || '',
     attendant_id: row.attendant_id || '',
 
@@ -315,9 +319,10 @@ export const toMasterDailySchedulePayload = (row: MasterDailySchedule): MasterDa
 export const newMasterDailySchedulePayload = (): MasterDailyScheduleDTO => ({
     organisation_id: '',
     institution_branch_id: '',
-    route_id: '',
 
+    route_id: '',
     vehicle_id: '',
+    service_number: '',
     driver_id: '',
     attendant_id: '',
 
