@@ -1197,6 +1197,7 @@ export type VehicleDTO = z.infer<typeof VehicleSchema>;
 export const VehicleDriverLinkSchema = z.object({
   // Relations - Parent
   organisation_id: single_select_mandatory('UserOrganisation'), // Single-Selection -> UserOrganisation
+  institution_branch_id: single_select_optional('InstitutionBranch'), // Single-Selection -> InstitutionBranch
   vehicle_id: single_select_mandatory('MasterVehicle'), // Single-Selection -> MasterVehicle
   driver_id: single_select_mandatory('MasterDriver'), // Single-Selection -> MasterDriver
 });
