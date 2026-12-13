@@ -68,6 +68,7 @@ const ENDPOINTS = {
     create: URL,
     update: (id: string): string => `${URL}/${id}`,
     remove: (id: string): string => `${URL}/${id}`,
+    update_transport_plan_type: (id: string): string => `${URL}/transport_plan_type/${id}`,
     find_students_with_no_fixed_schedule_pickup: `${URL}/students_with_no_fixed_schedule_pickup/search`,
     find_students_with_no_fixed_schedule_drop: `${URL}/students_with_no_fixed_schedule_drop/search`,
 
@@ -597,13 +598,6 @@ export const StudentSchema = z.object({
     blood_group: enumOptional('Blood Group', BloodGroup, BloodGroup.Unknown),
     special_notes: stringOptional('Special Notes', 0, 500),
 
-    // Admin Will Update
-    transport_plan_type: enumOptional(
-        'Transport Plan Type',
-        TransportPlanType,
-        TransportPlanType.Both,
-    ),
-
     // Metadata
     status: enumMandatory('Status', Status, Status.Active),
 
@@ -611,6 +605,18 @@ export const StudentSchema = z.object({
     time_zone_id: single_select_mandatory('MasterMainTimeZone'),
 });
 export type StudentDTO = z.infer<typeof StudentSchema>;
+
+// StudentTransportPlanType Update Schema
+export const StudentTransportPlanTypeSchema = z.object({
+  transport_plan_type: enumMandatory(
+    'Transport Plan Type',
+    TransportPlanType,
+    TransportPlanType.None,
+  ),
+});
+export type StudentTransportPlanTypeDTO = z.infer<
+  typeof StudentTransportPlanTypeSchema
+>;
 
 // StudentProfilePicture Update Schema
 export const StudentProfilePictureSchema = z.object({
@@ -920,8 +926,6 @@ export const toStudentPayload = (row: Student): StudentDTO => ({
     blood_group: row.blood_group || BloodGroup.Unknown,
     special_notes: row.special_notes || '',
 
-    transport_plan_type: row.transport_plan_type || TransportPlanType.Both,
-
     status: row.status || Status.Active,
     time_zone_id: '', // Needs to be provided manually
 });
@@ -954,8 +958,6 @@ export const newStudentPayload = (): StudentDTO => ({
     gender: Gender.PreferNotToSay,
     blood_group: BloodGroup.Unknown,
     special_notes: '',
-
-    transport_plan_type: TransportPlanType.Both,
 
     status: Status.Active,
     time_zone_id: '', // Needs to be provided manually
@@ -1173,6 +1175,10 @@ export const updateStudent = async (id: string, data: StudentDTO): Promise<SBR> 
 
 export const deleteStudent = async (id: string): Promise<SBR> => {
     return apiDelete<SBR>(ENDPOINTS.remove(id));
+};
+
+export const updateStudentTransportPlanType = async (id: string, data: StudentTransportPlanTypeDTO): Promise<SBR> => {
+    return apiPatch<SBR, StudentTransportPlanTypeDTO>(ENDPOINTS.update_transport_plan_type(id), data);
 };
 
 export const find_students_with_no_fixed_schedule_pickup = async (data: StudentNoFixedScheduleQueryDTO): Promise<FBR<Student[]>> => {
