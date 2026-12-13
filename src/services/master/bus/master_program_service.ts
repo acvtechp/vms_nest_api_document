@@ -71,7 +71,7 @@ export const MasterProgramSchema = z.object({
   organisation_id: single_select_mandatory('UserOrganisation'), // Single-Selection -> UserOrganisation
 
   // Main Field Details
-  program: stringMandatory('Program', 3, 100),
+  program: stringMandatory('Program', 1, 100),
   description: stringOptional('Description', 0, 300),
 
   // Metadata
