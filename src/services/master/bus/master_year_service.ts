@@ -71,7 +71,7 @@ export const MasterYearSchema = z.object({
   organisation_id: single_select_mandatory('UserOrganisation'), // Single-Selection -> UserOrganisation
 
   // Main Field Details
-  year: stringMandatory('Year', 3, 100),
+  year: stringMandatory('Year', 1, 100),
   description: stringOptional('Description', 0, 300),
 
   // Metadata
