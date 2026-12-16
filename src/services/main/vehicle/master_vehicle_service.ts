@@ -488,6 +488,7 @@ export interface MasterVehicleDropdown extends Record<string, unknown> {
   is_rear_cam: YesNo;
   is_front_cam: YesNo;
   camera_extra_count: number;
+  dashcam_device_identifier: string;
 
   vehicle_passenger_capacity: number;
   standing_passenger_capacity: number;
@@ -619,6 +620,7 @@ export interface VehicleDetailGPS extends Record<string, unknown> {
   is_rear_cam?: YesNo;
   is_front_cam?: YesNo;
   camera_extra_count?: number;
+  dashcam_device_identifier?: string;
 
   // Calibration File
   calibration_file_url?: string;
@@ -1235,6 +1237,11 @@ export const VehicleDetailGPSSensorSchema = z.object({
   is_front_cam: enumOptional('Is Front Cam', YesNo, YesNo.No),
   camera_extra_count: numberOptional('Camera Extra Count'),
   fuel_mapping: dynamicJsonSchema('Fuel Mapping'),
+  dashcam_device_identifier: stringOptional(
+    'Dashcam Device Identifier',
+    0,
+    100,
+  ),
 
   // Profile Image/Logo
   calibration_file_url: stringOptional('Calibration File URL', 0, 300),
@@ -1802,6 +1809,7 @@ export const toVehicleDetailsGPSPayload = (vehicleGPS?: VehicleDetailGPS): Vehic
   is_rear_cam: vehicleGPS?.is_rear_cam || YesNo.No,
   is_front_cam: vehicleGPS?.is_front_cam || YesNo.No,
   camera_extra_count: vehicleGPS?.camera_extra_count || 0,
+  dashcam_device_identifier:  vehicleGPS?.dashcam_device_identifier || "",
 
   fuel_mapping: vehicleGPS?.fuel_mapping || {},
   calibration_file_url: vehicleGPS?.calibration_file_url || '',
