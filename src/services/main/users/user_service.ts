@@ -111,6 +111,8 @@ export interface User extends Record<string, unknown> {
   email: string;
   mobile?: string;
   password?: string;
+  password_changed_at?: string;
+  password_changed_at_f?: string;
 
   is_root_user: YesNo;
   can_login: YesNo;
