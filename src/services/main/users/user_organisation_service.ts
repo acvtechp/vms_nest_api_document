@@ -731,9 +731,8 @@ export interface UserOrganisationSimpleVehicles {
       door_sensor: string;
       genset_sensor: string;
       dashcam_sensor: string;
-      is_rear_cam: string;
-      is_front_cam: string;
-      camera_extra_count: number;
+      dashcam_provider: string;
+      dashcam_device_identifier: string;
     } | null;
   }[];
 }

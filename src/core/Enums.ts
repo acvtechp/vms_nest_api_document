@@ -118,6 +118,11 @@ export enum YesNo {
   No = 'No',
 }
 
+export enum DashcamProvider {
+  NoProvider = 'NoProvider',
+  iTriangle = 'iTriangle'
+}
+
 export enum EducationalType {
   School = 'School',
   College = 'College',

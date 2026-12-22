@@ -38,6 +38,7 @@ import {
   OdometerSource,
   FuelTankType,
   GPSVehicleCategory,
+  DashcamProvider,
 } from '../../../core/Enums';
 
 // Drivers
@@ -485,9 +486,7 @@ export interface MasterVehicleDropdown extends Record<string, unknown> {
   door_sensor: YesNo;
   genset_sensor: YesNo;
   dashcam_sensor: YesNo;
-  is_rear_cam: YesNo;
-  is_front_cam: YesNo;
-  camera_extra_count: number;
+  dashcam_provider: DashcamProvider;
   dashcam_device_identifier: string;
 
   vehicle_passenger_capacity: number;
@@ -617,9 +616,7 @@ export interface VehicleDetailGPS extends Record<string, unknown> {
   door_sensor?: YesNo;
   genset_sensor?: YesNo;
   dashcam_sensor?: YesNo;
-  is_rear_cam?: YesNo;
-  is_front_cam?: YesNo;
-  camera_extra_count?: number;
+  dashcam_provider?: DashcamProvider;
   dashcam_device_identifier?: string;
 
   // Calibration File
@@ -1233,15 +1230,17 @@ export const VehicleDetailGPSSensorSchema = z.object({
   door_sensor: enumOptional('Door Sensor', YesNo, YesNo.No),
   genset_sensor: enumOptional('Genset Sensor', YesNo, YesNo.No),
   dashcam_sensor: enumOptional('Dashcam Sensor', YesNo, YesNo.No),
-  is_rear_cam: enumOptional('Is Rear Cam', YesNo, YesNo.No),
-  is_front_cam: enumOptional('Is Front Cam', YesNo, YesNo.No),
-  camera_extra_count: numberOptional('Camera Extra Count'),
-  fuel_mapping: dynamicJsonSchema('Fuel Mapping'),
+  dashcam_provider: enumOptional(
+    'Dashcam Provider',
+    DashcamProvider,
+    DashcamProvider.NoProvider,
+  ),
   dashcam_device_identifier: stringOptional(
     'Dashcam Device Identifier',
     0,
     100,
   ),
+  fuel_mapping: dynamicJsonSchema('Fuel Mapping'),
 
   // Profile Image/Logo
   calibration_file_url: stringOptional('Calibration File URL', 0, 300),
@@ -1806,9 +1805,7 @@ export const toVehicleDetailsGPSPayload = (vehicleGPS?: VehicleDetailGPS): Vehic
   door_sensor: vehicleGPS?.door_sensor || YesNo.No,
   genset_sensor: vehicleGPS?.genset_sensor || YesNo.No,
   dashcam_sensor: vehicleGPS?.dashcam_sensor || YesNo.No,
-  is_rear_cam: vehicleGPS?.is_rear_cam || YesNo.No,
-  is_front_cam: vehicleGPS?.is_front_cam || YesNo.No,
-  camera_extra_count: vehicleGPS?.camera_extra_count || 0,
+  dashcam_provider: vehicleGPS?.dashcam_provider || DashcamProvider.NoProvider,
   dashcam_device_identifier:  vehicleGPS?.dashcam_device_identifier || "",
 
   fuel_mapping: vehicleGPS?.fuel_mapping || {},
