@@ -12,6 +12,7 @@ import {
     enumArrayOptional,
     dateMandatory,
     dateOptional,
+    dateTimeOptional,
     getAllEnums,
     stringOptional,
     numberMandatory,
@@ -43,7 +44,7 @@ import { MasterSpecialSchedule } from './master_special_schedule';
 const URL = 'bus/educational/transport_management/day_run_special_schedule';
 
 const ENDPOINTS = {
-    get_student_attendance_presigned_url: (file_name: string): string => `${URL}/get_student_attendance_presigned_url/${encodeURIComponent(file_name)}`,
+    get_student_mark_presigned_url: (file_name: string): string => `${URL}/get_student_mark_presigned_url/${encodeURIComponent(file_name)}`,
 
     find_day_run: `${URL}/run/search`,
     create_day_run: `${URL}/run`,
@@ -69,10 +70,11 @@ const ENDPOINTS = {
     arrive_stop: `${URL}/arrive_stop`,
     depart_stop: `${URL}/depart_stop`,
     skip_stop: `${URL}/skip_stop`,
+    update_unplanned_absent: `${URL}/update_unplanned_absent`,
     mark_student: `${URL}/mark_student`,
 };
 
-export interface StudentAttendancePresignedUrl extends Record<string, unknown> {
+export interface StudentMarkPresignedUrl extends Record<string, unknown> {
     presigned_url: string;
     file_url: string;
     file_key: string;
@@ -119,7 +121,7 @@ export interface SpecialScheduleDayRun extends Record<string, unknown> {
     organisation_logo_url?: string;
     organisation_status?: string;
 
-    institution_branch_id: string;
+    institution_branch_id?: string;
     InstitutionBranch?: InstitutionBranch;
     branch?: string;
     city?: string;
@@ -131,6 +133,7 @@ export interface SpecialScheduleDayRun extends Record<string, unknown> {
     special_schedule_id: string;
     MasterSpecialSchedule?: MasterSpecialSchedule;
     schedule_name?: string;
+    service_number?: string;
 
     vehicle_id: string;
     MasterVehicle?: MasterVehicle;
@@ -193,7 +196,7 @@ export interface SpecialScheduleDayRunStop extends Record<string, unknown> {
     organisation_logo_url?: string;
     organisation_status?: string;
 
-    institution_branch_id: string;
+    institution_branch_id?: string;
     InstitutionBranch?: InstitutionBranch;
     branch?: string;
     city?: string;
@@ -205,6 +208,7 @@ export interface SpecialScheduleDayRunStop extends Record<string, unknown> {
     special_schedule_id: string;
     MasterSpecialSchedule?: MasterSpecialSchedule;
     schedule_name?: string;
+    service_number?: string;
 
     special_schedule_day_run_id: string;
     SpecialScheduleDayRun?: SpecialScheduleDayRun;
@@ -236,9 +240,9 @@ export interface SpecialScheduleDayRunStudent extends Record<string, unknown> {
     mark_time_f?: string;
     note?: string;
 
-    student_attendance_image_url?: string;
-    student_attendance_image_key?: string;
-    student_attendance_image_name?: string;
+    student_mark_image_url?: string;
+    student_mark_image_key?: string;
+    student_mark_image_name?: string;
 
     // Metadata
     status: Status;
@@ -253,7 +257,7 @@ export interface SpecialScheduleDayRunStudent extends Record<string, unknown> {
     organisation_logo_url?: string;
     organisation_status?: string;
 
-    institution_branch_id: string;
+    institution_branch_id?: string;
     InstitutionBranch?: InstitutionBranch;
     branch?: string;
     city?: string;
@@ -265,6 +269,7 @@ export interface SpecialScheduleDayRunStudent extends Record<string, unknown> {
     special_schedule_id: string;
     MasterSpecialSchedule?: MasterSpecialSchedule;
     schedule_name?: string;
+    service_number?: string;
 
     special_schedule_day_run_id: string;
     SpecialScheduleDayRun?: SpecialScheduleDayRun;
@@ -445,21 +450,9 @@ export const SpecialScheduleDayRunStudentSchema = z.object({
     mark_time: stringOptional('Mark Time'),
     note: stringOptional('Note', 0, 500),
 
-    student_attendance_image_url: stringOptional(
-        'Student Attendance Image URL',
-        0,
-        300,
-    ),
-    student_attendance_image_key: stringOptional(
-        'Student Attendance Image Key',
-        0,
-        300,
-    ),
-    student_attendance_image_name: stringOptional(
-        'Student Attendance Image Name',
-        0,
-        300,
-    ),
+    student_mark_image_url: stringOptional('Student Mark Image URL', 0, 300),
+    student_mark_image_key: stringOptional('Student Mark Image Key', 0, 300),
+    student_mark_image_name: stringOptional('Student Mark Image Name', 0, 300),
 
     status: enumMandatory('Status', Status, Status.Active),
 
@@ -518,6 +511,13 @@ export const DayRunIdSchema = z.object({
 });
 export type DayRunIdDTO = z.infer<typeof DayRunIdSchema>;
 
+export const UnplannedAbsentSchema = z.object({
+    special_schedule_day_run_id: single_select_mandatory('SpecialScheduleDayRun'),
+    student_id: single_select_mandatory('Student'),
+    note: stringOptional('Note', 0, 500),
+});
+export type UnplannedAbsentDTO = z.infer<typeof UnplannedAbsentSchema>;
+
 export const CancelDayRunSchema = z.object({
     special_schedule_day_run_id: single_select_mandatory('SpecialScheduleDayRun'),
     cancel_reason: stringOptional('Cancel Reason', 0, 500),
@@ -529,7 +529,7 @@ export const DayRunStopIdSchema = z.object({
     special_schedule_day_run_stop_id: single_select_mandatory(
         'SpecialScheduleDayRunStop',
     ),
-    actual_time: stringOptional('Actual Time'),
+    actual_time: dateTimeOptional('Actual Time'),
     time_zone_id: single_select_optional('MasterMainTimeZone'),
 });
 export type DayRunStopIdDTO = z.infer<typeof DayRunStopIdSchema>;
@@ -551,23 +551,11 @@ export const MarkStudentSchema = z.object({
     actual_special_schedule_day_run_stop_id: single_select_optional(
         'Actual_SpecialScheduleDayRunStop',
     ),
-    mark_time: stringOptional('Mark Time'),
+    mark_time: dateTimeOptional('Mark Time'),
     note: stringOptional('Note', 0, 500),
-    student_attendance_image_url: stringOptional(
-        'Student Attendance Image URL',
-        0,
-        300,
-    ),
-    student_attendance_image_key: stringOptional(
-        'Student Attendance Image Key',
-        0,
-        300,
-    ),
-    student_attendance_image_name: stringOptional(
-        'Student Attendance Image Name',
-        0,
-        300,
-    ),
+    student_mark_image_url: stringOptional('Student Mark Image URL', 0, 300),
+    student_mark_image_key: stringOptional('Student Mark Image Key', 0, 300),
+    student_mark_image_name: stringOptional('Student Mark Image Name', 0, 300),
     time_zone_id: single_select_optional('MasterMainTimeZone'),
 });
 export type MarkStudentDTO = z.infer<typeof MarkStudentSchema>;
@@ -670,9 +658,9 @@ export const toSpecialScheduleDayRunStudentPayload = (row: SpecialScheduleDayRun
     method: row.method || AttendanceMethod.None,
     mark_time: row.mark_time || '',
     note: row.note || '',
-    student_attendance_image_url: row.student_attendance_image_url || '',
-    student_attendance_image_key: row.student_attendance_image_key || '',
-    student_attendance_image_name: row.student_attendance_image_name || '',
+    student_mark_image_url: row.student_mark_image_url || '',
+    student_mark_image_key: row.student_mark_image_key || '',
+    student_mark_image_name: row.student_mark_image_name || '',
     status: row.status || Status.Active,
     time_zone_id: '',
 });
@@ -686,16 +674,16 @@ export const newSpecialScheduleDayRunStudentPayload = (): SpecialScheduleDayRunS
     method: AttendanceMethod.None,
     mark_time: '',
     note: '',
-    student_attendance_image_url: '',
-    student_attendance_image_key: '',
-    student_attendance_image_name: '',
+    student_mark_image_url: '',
+    student_mark_image_key: '',
+    student_mark_image_name: '',
     status: Status.Active,
     time_zone_id: '',
 });
 
 // SpecialScheduleDayRun APIs
-export const getSpecialScheduleDayRunStudentAttendancePresignedUrl = async (file_name: string): Promise<BR<AWSPresignedUrl>> => {
-    return apiGet<BR<AWSPresignedUrl>>(ENDPOINTS.get_student_attendance_presigned_url(file_name));
+export const getSpecialScheduleDayRunStudentMarkPresignedUrl = async (file_name: string): Promise<BR<AWSPresignedUrl>> => {
+    return apiGet<BR<AWSPresignedUrl>>(ENDPOINTS.get_student_mark_presigned_url(file_name));
 };
 
 export const findSpecialScheduleDayRun = async (data: SpecialScheduleDayRunQueryDTO): Promise<FBR<SpecialScheduleDayRun[]>> => {
@@ -780,6 +768,10 @@ export const departSpecialScheduleDayRunStop = async (data: DayRunStopIdDTO): Pr
 
 export const skipSpecialScheduleDayRunStop = async (data: DayRunStopIdDTO): Promise<SBR> => {
     return apiPost<SBR, DayRunStopIdDTO>(ENDPOINTS.skip_stop, data);
+};
+
+export const updateSpecialScheduleDayRunUnplannedAbsent = async (data: UnplannedAbsentDTO): Promise<SBR> => {
+    return apiPost<SBR, UnplannedAbsentDTO>(ENDPOINTS.update_unplanned_absent, data);
 };
 
 export const markSpecialScheduleDayRunStudent = async (data: MarkStudentDTO): Promise<SBR> => {
