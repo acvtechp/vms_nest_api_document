@@ -1,5 +1,5 @@
 // Axios
-import { apiPost, apiPatch, apiDelete } from '../../../../core/apiCall';
+import { apiGet, apiPost, apiPatch, apiDelete } from '../../../../core/apiCall';
 import { SBR, FBR } from '../../../../core/BaseResponse';
 
 // Zod
@@ -10,6 +10,7 @@ import {
   single_select_mandatory,
   multi_select_optional,
   enumMandatory,
+  enumArrayMandatory,
   enumArrayOptional,
   doubleOptional,
   doubleOptionalLatLng,
@@ -21,12 +22,14 @@ import {
 import { BaseQuerySchema } from '../../../../zod_utils/zod_base_schema';
 
 // Enums
-import { BusStopType, GeofenceType, Status } from '../../../../core/Enums';
+import { BusStopType, GeofenceType, Status, StopRouteType } from '../../../../core/Enums';
 
 // Other Models
 import { UserOrganisation } from '../../../main/users/user_organisation_service';
 import { InstitutionBranch } from '../institution_management/institution_branch_service';
 import { MasterRouteStop } from './master_route';
+import { DailyScheduleDayRunStop } from './day_run_daily_schedule_api';
+import { SpecialScheduleDayRunStop } from './day_run_special_schedule_api';
 
 const URL = 'bus/educational/transport_management/bus_stop';
 
@@ -36,6 +39,9 @@ const ENDPOINTS = {
   create: URL,
   update: (id: string): string => `${URL}/${id}`,
   delete: (id: string): string => `${URL}/${id}`,
+
+  // Cache APIs
+  cache: (organisation_id: string, institution_branch_id: string): string => `${URL}/cache/${organisation_id}/${institution_branch_id}`,
 };
 
 // BusStopPolygonData Interface
@@ -53,6 +59,7 @@ export interface BusStop extends Record<string, unknown> {
   stop_name: string;
   stop_type: BusStopType;
   stop_description?: string;
+  stop_route_types: StopRouteType[];
 
   // Geofence Info
   geofence_type: GeofenceType;
@@ -97,12 +104,14 @@ export interface BusStop extends Record<string, unknown> {
 
   // Relations - Child
   MasterRouteStop?: MasterRouteStop[];
-  // FixedScheduleDayRunStop?: FixedScheduleDayRunStop[];
+  DailyScheduleDayRunStop?: DailyScheduleDayRunStop[];
+  SpecialScheduleDayRunStop?: SpecialScheduleDayRunStop[];
 
   // Relations - Child Count
   _count?: {
     MasterRouteStop?: number;
-    FixedScheduleDayRunStop?: number;
+    DailyScheduleDayRunStop?: number;
+    SpecialScheduleDayRunStop?: number;
   };
 }
 
@@ -127,6 +136,11 @@ export const BusStopSchema = z.object({
     BusStopType.CommonPickupPoint,
   ),
   stop_description: stringOptional('Stop Description', 0, 2000),
+  stop_route_types: enumArrayMandatory(
+    'Stop Route Types',
+    StopRouteType,
+    getAllEnums(StopRouteType),
+  ),
 
   // Geofence Info
   geofence_type: enumMandatory(
@@ -178,6 +192,11 @@ export const BusStopQuerySchema = BaseQuerySchema.extend({
     BusStopType,
     getAllEnums(BusStopType),
   ),
+  stop_route_types: enumArrayOptional(
+    'Stop Route Types',
+    StopRouteType,
+    getAllEnums(StopRouteType),
+  ),
   geofence_type: enumArrayOptional(
     'Geofence Type',
     GeofenceType,
@@ -194,6 +213,9 @@ export const toBusStopPayload = (row: BusStop): BusStopDTO => ({
   stop_name: row.stop_name || '',
   stop_type: row.stop_type || BusStopType.CommonPickupPoint,
   stop_description: row.stop_description || '',
+  stop_route_types: row.stop_route_types?.length
+    ? row.stop_route_types
+    : [StopRouteType.Pickup, StopRouteType.Drop],
 
   geofence_type: row.geofence_type || GeofenceType.Circle,
   radius_m: row.radius_m || 0,
@@ -226,6 +248,7 @@ export const newBusStopPayload = (): BusStopDTO => ({
   stop_name: '',
   stop_type: BusStopType.CommonPickupPoint,
   stop_description: '',
+  stop_route_types: [StopRouteType.Pickup, StopRouteType.Drop],
 
   geofence_type: GeofenceType.Circle,
   latitude: 0,
@@ -265,4 +288,9 @@ export const updateBusStop = async (id: string, data: BusStopDTO): Promise<SBR> 
 
 export const deleteBusStop = async (id: string): Promise<SBR> => {
   return apiDelete<SBR>(ENDPOINTS.delete(id));
+};
+
+// Cache APIs
+export const getBusStopCache = async (organisation_id: string, institution_branch_id: string): Promise<FBR<BusStop[]>> => {
+  return apiGet<FBR<BusStop[]>>(ENDPOINTS.cache(organisation_id, institution_branch_id));
 };

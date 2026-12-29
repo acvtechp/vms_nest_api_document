@@ -893,6 +893,11 @@ export enum BusStopType {
   ParkingSlot = 'ParkingSlot',
 }
 
+export enum StopRouteType {
+  Pickup = 'Pickup',
+  Drop = 'Drop',
+}
+
 export enum TransportPlanType {
   None = 'None',
   Both = 'Both',
