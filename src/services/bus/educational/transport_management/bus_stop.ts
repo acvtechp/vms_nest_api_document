@@ -36,9 +36,6 @@ const ENDPOINTS = {
   create: URL,
   update: (id: string): string => `${URL}/${id}`,
   delete: (id: string): string => `${URL}/${id}`,
-
-  // DASHBOARD
-  bus_dashboard: `${URL}/bus_dashboard`,
 };
 
 // BusStopPolygonData Interface
@@ -106,14 +103,6 @@ export interface BusStop extends Record<string, unknown> {
   _count?: {
     MasterRouteStop?: number;
     FixedScheduleDayRunStop?: number;
-  };
-}
-
-export interface BusDashboard {
-  main_counts: {
-    bus_stops: number;
-    bus_routes: number;
-    bus_schedules: number;
   };
 }
 
@@ -197,13 +186,6 @@ export const BusStopQuerySchema = BaseQuerySchema.extend({
 });
 export type BusStopQueryDTO = z.infer<typeof BusStopQuerySchema>;
 
-// BusDashBoard Query Schema
-export const BusDashBoardQuerySchema = BaseQuerySchema.extend({
-  organisation_ids: multi_select_mandatory('UserOrganisation'), // Multi-Selection -> UserOrganisation
-  institution_branch_ids: multi_select_optional('InstitutionBranch'), // Multi-selection -> InstitutionBranch
-});
-export type BusDashBoardQueryDTO = z.infer<typeof BusDashBoardQuerySchema>;
-
 // Convert BusStop Data to API Payload
 export const toBusStopPayload = (row: BusStop): BusStopDTO => ({
   organisation_id: row.organisation_id || '',
@@ -283,8 +265,4 @@ export const updateBusStop = async (id: string, data: BusStopDTO): Promise<SBR> 
 
 export const deleteBusStop = async (id: string): Promise<SBR> => {
   return apiDelete<SBR>(ENDPOINTS.delete(id));
-};
-
-export const bus_dashboard = async (data: BusDashBoardQueryDTO,): Promise<FBR<BusDashboard[]>> => {
-  return apiPost<FBR<BusDashboard[]>, BusDashBoardQueryDTO>(ENDPOINTS.bus_dashboard, data);
 };
