@@ -148,7 +148,7 @@ export interface BusDashboardSummary {
     bus_routes: {
       total: number;
       without_pickup_plan: number;
-      without_return_plan: number;
+      without_drop_plan: number;
     };
     bus_daily_schedules: BusDashboardScheduleCount;
     bus_special_schedules: BusDashboardScheduleCount;
