@@ -47,6 +47,9 @@ const ENDPOINTS = {
     update_journey_time: `${URL}/update_journey_time`,
 
     find_route_stop_cache: (route_id: string): string => `${URL}/route_stop/cache/${route_id}`,
+
+    // Cache APIs
+    cache: (organisation_id: string, institution_branch_id: string): string => `${URL}/cache/${organisation_id}/${institution_branch_id}`,
 };
 
 // MasterRoute Interface
@@ -374,4 +377,7 @@ export const findRouteStopCache = async (route_id: string): Promise<FBR<MasterRo
     return apiGet<FBR<MasterRouteStop[]>>(ENDPOINTS.find_route_stop_cache(route_id));
 };
 
-
+// Cache APIs
+export const getMasterRouteCache = async (organisation_id: string, institution_branch_id: string): Promise<FBR<MasterRoute[]>> => {
+    return apiGet<FBR<MasterRoute[]>>(ENDPOINTS.cache(organisation_id, institution_branch_id));
+};

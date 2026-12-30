@@ -1,5 +1,5 @@
 // Axios
-import { apiPost, apiPatch, apiDelete } from '../../../../core/apiCall';
+import { apiGet, apiPost, apiPatch, apiDelete } from '../../../../core/apiCall';
 import { SBR, FBR } from '../../../../core/BaseResponse';
 
 // Zod
@@ -42,6 +42,9 @@ const ENDPOINTS = {
     assign_daily_schedule_to_students: `${URL}/assign_daily_schedule_to_students`,
     remove_daily_schedule_to_students: `${URL}/remove_daily_schedule_to_students`,
     update_daily_schedule_stop: `${URL}/update_stop`,
+
+    // Cache APIs
+    cache: (organisation_id: string, institution_branch_id: string): string => `${URL}/cache/${organisation_id}/${institution_branch_id}`,
 };
 
 // MasterDailySchedule Interface
@@ -411,4 +414,9 @@ export const updateDailyScheduleStop = async (
         ENDPOINTS.update_daily_schedule_stop,
         data,
     );
+};
+
+// Cache APIs
+export const getMasterDailyScheduleCache = async (organisation_id: string, institution_branch_id: string): Promise<FBR<MasterDailySchedule[]>> => {
+    return apiGet<FBR<MasterDailySchedule[]>>(ENDPOINTS.cache(organisation_id, institution_branch_id));
 };

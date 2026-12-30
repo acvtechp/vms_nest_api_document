@@ -1,5 +1,5 @@
 // Axios
-import { apiPost, apiPatch, apiDelete } from '../../../../core/apiCall';
+import { apiGet, apiPost, apiPatch, apiDelete } from '../../../../core/apiCall';
 import { SBR, FBR } from '../../../../core/BaseResponse';
 
 // Zod
@@ -42,6 +42,9 @@ const ENDPOINTS = {
     assign_special_schedule_to_students: `${URL}/assign_special_schedule_to_students`,
     remove_special_schedule_to_students: `${URL}/remove_special_schedule_to_students`,
     update_special_schedule_stop: `${URL}/update_stop`,
+
+    // Cache APIs
+    cache: (organisation_id: string, institution_branch_id: string): string => `${URL}/cache/${organisation_id}/${institution_branch_id}`,
 };
 
 // MasterSpecialSchedule Interface
@@ -416,4 +419,9 @@ export const updateSpecialScheduleStop = async (
         ENDPOINTS.update_special_schedule_stop,
         data,
     );
+};
+
+// Cache APIs
+export const getMasterSpecialScheduleCache = async (organisation_id: string, institution_branch_id: string): Promise<FBR<MasterSpecialSchedule[]>> => {
+    return apiGet<FBR<MasterSpecialSchedule[]>>(ENDPOINTS.cache(organisation_id, institution_branch_id));
 };
