@@ -1,6 +1,6 @@
 {
   "name": "vms-nest-api-document",
-  "version": "147.0.0",
+  "version": "148.0.0",
   "description": "Reusable API SDK built with NestJS, Prisma, Axios, and Zod for VMS frontends.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
@@ -9,7 +9,7 @@
     "dist"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "node --max-old-space-size=8192 node_modules/tsup/dist/cli-default.js",
     "lint": "eslint . --ext .ts",
     "format": "prettier --write .",
     "prepublishOnly": "npm run build"
